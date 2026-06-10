@@ -1,0 +1,12 @@
+{
+  "name": "pluckor",
+  "owner": { "name": "Pluckor" },
+  "description": "Pluckor — agent-driven in-browser data extraction (MCP server + usage skill).",
+  "plugins": [
+    {
+      "name": "pluckor",
+      "source": "./pluckor",
+      "description": "Registers the Pluckor MCP server (npx -y pluckor mcp) and bundles the usage skill — a real Chrome an agent can drive through Cloudflare and headless blocks."
+    }
+  ]
+}

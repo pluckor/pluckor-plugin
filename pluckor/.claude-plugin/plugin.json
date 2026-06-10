@@ -1,0 +1,10 @@
+{
+  "name": "pluckor",
+  "version": "0.1.0",
+  "description": "Agent-driven in-browser data extraction. Registers the Pluckor MCP server (npx -y pluckor mcp) and bundles the usage skill — one install gives an agent a real Chrome that gets through Cloudflare and headless blocks.",
+  "author": { "name": "Pluckor" },
+  "homepage": "https://www.npmjs.com/package/pluckor",
+  "keywords": ["pluckor", "mcp", "browser", "scraping", "cloudflare", "extraction", "agent"],
+  "license": "MIT",
+  "mcpServers": "./.mcp.json"
+}
