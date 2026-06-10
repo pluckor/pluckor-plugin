@@ -1,39 +1,53 @@
-# Pluckor — Claude Code plugin
+# Pluckor — agent plugin & skills
 
-One-step setup for [**Pluckor**](https://www.npmjs.com/package/pluckor): a Claude
-Code plugin that registers the Pluckor **MCP server** and bundles its **usage
-skill**. Installing it gives an agent a real Chrome it can drive — navigate, read
-rendered HTML, run JS, click, type, scroll — to extract data from sites that
-block headless/Playwright, including Cloudflare-protected pages.
+Distribution hub for [**Pluckor**](https://www.npmjs.com/package/pluckor): a real
+Chrome an AI agent can drive (navigate, read rendered HTML, run JS, click, type,
+scroll) to extract data from sites that block headless/Playwright — including
+Cloudflare-protected pages. This repo is a **Claude Code plugin/marketplace** and
+also carries the **usage skill** in Cursor's and Codex's skill locations.
 
-## Install
+Requires **Node ≥ 20.11**; the first tool call downloads Chrome for Testing.
+
+## Claude Code — one step
 
 ```text
 /plugin marketplace add pluckor/pluckor-plugin
 /plugin install pluckor@pluckor
 ```
 
-That registers the `pluckor` MCP server (`npx -y pluckor mcp`) and installs the
-`pluckor` skill. The first tool call downloads Chrome for Testing and opens a
-real browser window the agent controls. Requires **Node ≥ 20.11**.
+Registers the `pluckor` MCP server (`npx -y pluckor mcp`) **and** the skill.
+
+## Cursor
+
+1. **MCP** — add to `~/.cursor/mcp.json` (or `.cursor/mcp.json`):
+   ```json
+   { "mcpServers": { "pluckor": { "command": "npx", "args": ["-y", "pluckor", "mcp"] } } }
+   ```
+2. **Skill** — use [`.cursor/skills/pluckor/SKILL.md`](.cursor/skills/pluckor/SKILL.md) (copy into your project).
+
+## Codex
+
+1. **MCP** — `codex mcp add pluckor -- npx -y pluckor mcp`
+2. **Skill** — copy [`SKILL.md`](.agents/skills/pluckor/SKILL.md) to `~/.codex/skills/pluckor/SKILL.md` (personal) or `.agents/skills/pluckor/SKILL.md` (project).
 
 ## What's inside
 
 ```
-.claude-plugin/marketplace.json   the catalog (this repo is the marketplace)
-pluckor/
-  .claude-plugin/plugin.json      the plugin manifest
-  .mcp.json                       registers: npx -y pluckor mcp
-  skills/pluckor/SKILL.md          usage patterns + gotchas for the agent
+.claude-plugin/marketplace.json     Claude Code marketplace catalog
+pluckor/                            the Claude Code plugin
+  .claude-plugin/plugin.json
+  .mcp.json                         registers: npx -y pluckor mcp
+  skills/pluckor/SKILL.md
+.cursor/skills/pluckor/SKILL.md     Cursor skill location
+.agents/skills/pluckor/SKILL.md     Codex skill location
 ```
 
-The plugin runs the MCP server straight from the public
-[`pluckor`](https://www.npmjs.com/package/pluckor) npm package — no source code
-lives here.
+The MCP server runs straight from the public
+[`pluckor`](https://www.npmjs.com/package/pluckor) npm package — no source lives here.
 
 ## Links
 
 - npm package: <https://www.npmjs.com/package/pluckor>
-- Tool reference and `plk` daemon docs: see the package README on npm.
+- Tool reference & `plk` daemon docs: the package README on npm.
 
 MIT
